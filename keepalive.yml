@@ -1,0 +1,14 @@
+name: keepalive
+on:
+  schedule:
+    - cron: '0 12 */3 * *'
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Acorda o banco do Supabase
+        run: |
+          curl -fsS "https://snuvgtaccgnuyyksijzc.supabase.co/rest/v1/events?select=id&limit=1" \
+            -H "apikey: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNudXZndGFjY2dudXl5a3NpanpjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcxMTk5NjIsImV4cCI6MjExMjY5NTk2Mn0.bgMCev1KWypxGIv345RSSaa7Ix3decaR_OliqpcAKrs" \
+            -H "Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNudXZndGFjY2dudXl5a3NpanpjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcxMTk5NjIsImV4cCI6MjExMjY5NTk2Mn0.bgMCev1KWypxGIv345RSSaa7Ix3decaR_OliqpcAKrs"
